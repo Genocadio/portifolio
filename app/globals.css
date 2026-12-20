@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes speed-slide {
+  from {
+    transform: translateX(-20%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Bigger tap area on touch screens (for example, a tablet) */
+@media (pointer: coarse) {
+  .touch-target {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Shell motion (CSS only, so no animation library is needed) */
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.window-in {
+  animation: window-in 180ms ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 200ms ease-out;
+}
+
+.boot-screen {
+  transition: opacity 420ms ease-out;
+}
+
+.boot-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes boot-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.boot-title {
+  animation: boot-title-in 500ms ease-out both;
+}
+
+@keyframes boot-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+.boot-bar {
+  animation: boot-bar 1.2s ease-in-out infinite;
+}
+
+.desktop-folder {
+  transition: transform 200ms ease-out;
+}
+
+.desktop-folder:hover {
+  transform: translateY(-3px) scale(1.04) rotateX(6deg);
+}
+
+.desktop-folder:active {
+  transform: scale(0.96);
+}
+
+.dock-icon {
+  transition: transform 180ms ease-out;
+}
+
+.dock-icon:hover {
+  transform: translateY(-8px) scale(1.12) rotateX(-10deg);
+}
+
+.dock-icon:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom desktop cursor */
+.desktop-cursor {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 9-5.5 1.5L10 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
+      4 2,
+    default;
+}
+
+.desktop-cursor button:not(:disabled),
+.desktop-cursor a,
+.desktop-cursor [role="button"],
+.desktop-cursor [role="menuitem"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7' fill='rgba(255,255,255,0.25)' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23111'/%3E%3C/svg%3E")
+      12 12,
+    pointer;
+}
+
+.desktop-cursor button:disabled {
+  cursor: not-allowed;
+}
+
+.desktop-cursor input,
+.desktop-cursor textarea,
+.desktop-cursor [contenteditable="true"] {
+  cursor: text;
+}
+
+.desktop-cursor .cursor-grab {
+  cursor: grab;
+}
+
+.desktop-cursor .cursor-grab:active {
+  cursor: grabbing;
+}
+
+.desktop-cursor .cursor-default {
+  cursor: default;
+}
+
+
+@keyframes guest-wiggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  10% { transform: rotate(-8deg) translateY(-1px); }
+  20% { transform: rotate(8deg) translateY(-1px); }
+  30% { transform: rotate(-6deg) translateY(0); }
+  40% { transform: rotate(6deg) translateY(0); }
+  50% { transform: rotate(0deg) translateY(0); }
+}

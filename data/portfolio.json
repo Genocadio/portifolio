@@ -1,0 +1,490 @@
+{
+  "chat": {
+    "enabled": false,
+    "provider": "openai"
+  },
+  "profile": {
+    "name": "Geno Yves Cadiot",
+    "title": "",
+    "location": "Kigali, Rwanda",
+    "description": "I'm  a dedicated software developer based in Kigali, Rwanda. My passion lies in crafting innovative solutions through code. Currently working in Kigali, I am committed to expanding my software engineering skills, embracing new challenges, and contributing to the dynamic field of technology. With a strong foundation and a fervent desire to learn, I am poised to make meaningful contributions to the world of software development.",
+    "about": "I love coding, I code cool websites, I am good at devops, I set up and maintain systems",
+    "avatar": {
+      "src": "/profile/profile.webp",
+      "alt": "Geno Yves Cadiot"
+    },
+    "resumeUrl": "",
+    "facts": {
+      "experience": "5+ years experience",
+      "education": "B.S. in Computer Science",
+      "availability": "Available for remote work"
+    },
+    "socialLinks": [],
+    "contactMethods": []
+  },
+  "skills": {
+    "categories": [
+      {
+        "title": "Backend Development",
+        "skills": [
+          {
+            "name": "Python",
+            "level": "Proficient"
+          },
+          {
+            "name": "Django",
+            "level": "Proficient"
+          },
+          {
+            "name": "Java",
+            "level": "Intermediate"
+          },
+          {
+            "name": "Spring Boot",
+            "level": "Intermediate"
+          },
+          {
+            "name": "Firebase",
+            "level": "Intermediate"
+          },
+          {
+            "name": "Node.js",
+            "level": "Basic"
+          },
+          {
+            "name": "SQL",
+            "level": "Intermediate"
+          },
+          {
+            "name": "PostgreSQL",
+            "level": "Intermediate"
+          }
+        ]
+      },
+      {
+        "title": "Frontend Development",
+        "skills": [
+          {
+            "name": "HTML",
+            "level": "Proficient"
+          },
+          {
+            "name": "Bootstrap",
+            "level": "Intermediate"
+          },
+          {
+            "name": "CSS",
+            "level": "Advanced"
+          },
+          {
+            "name": "Git",
+            "level": "Intermediate"
+          },
+          {
+            "name": "JavaScript",
+            "level": "Intermediate"
+          },
+          {
+            "name": "React",
+            "level": "Intermediate"
+          },
+          {
+            "name": "MUI",
+            "level": "Intermediate"
+          },
+          {
+            "name": "Redux",
+            "level": "Intermediate"
+          }
+        ]
+      },
+      {
+        "title": "IT & DevOps Skills",
+        "skills": [
+          {
+            "name": "Linux",
+            "level": "Proficient"
+          },
+          {
+            "name": "Docker",
+            "level": "Intermediate"
+          },
+          {
+            "name": "Windows OS",
+            "level": "Intermediate"
+          },
+          {
+            "name": "CI/CD",
+            "level": "Basic"
+          },
+          {
+            "name": "Networking",
+            "level": "Intermediate"
+          },
+          {
+            "name": "AWS",
+            "level": "Basic"
+          },
+          {
+            "name": "Google Workspace",
+            "level": "Proficient"
+          },
+          {
+            "name": "Nginx",
+            "level": "Intermediate"
+          }
+        ]
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Web Development",
+      "description": "Building responsive and modern web applications using the latest technologies."
+    },
+    {
+      "title": "UI/UX Design",
+      "description": "Creating beautiful and intuitive user interfaces with a focus on user experience."
+    },
+    {
+      "title": "Mobile Development",
+      "description": "Developing cross-platform mobile applications with React Native."
+    },
+    {
+      "title": "Backend Development",
+      "description": "Building robust and scalable backend systems with Node.js and Python."
+    },
+    {
+      "title": "Database Design",
+      "description": "Designing and implementing efficient database solutions for your applications."
+    },
+    {
+      "title": "DevOps & Cloud",
+      "description": "Setting up CI/CD pipelines and deploying applications to cloud platforms."
+    }
+  ],
+  "experience": {
+    "work": [
+      {
+        "role": "Senior Frontend Developer",
+        "company": "Tech Innovations Inc.",
+        "period": "2021 - Present",
+        "description": "Leading the frontend development team, implementing new features, and optimizing performance for a SaaS platform with over 100,000 users."
+      },
+      {
+        "role": "Full Stack Developer",
+        "company": "Digital Solutions Ltd.",
+        "period": "2018 - 2021",
+        "description": "Developed and maintained multiple web applications, collaborated with cross-functional teams, and implemented CI/CD pipelines."
+      },
+      {
+        "role": "Junior Web Developer",
+        "company": "WebCraft Agency",
+        "period": "2016 - 2018",
+        "description": "Built responsive websites for clients across various industries, focusing on performance and accessibility."
+      },
+      {
+        "role": "Web Design Intern",
+        "company": "Creative Studio",
+        "period": "2015 - 2016",
+        "description": "Assisted in designing and developing websites for small businesses and startups."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Advanced Cloud Architecture",
+        "institution": "AWS Certification",
+        "period": "2023",
+        "description": "Deepening knowledge of cloud infrastructure and serverless architecture."
+      },
+      {
+        "degree": "Machine Learning Fundamentals",
+        "institution": "Online Course",
+        "period": "2022",
+        "description": "Learning the basics of ML algorithms and their applications in web development."
+      },
+      {
+        "degree": "Master of Computer Science",
+        "institution": "Tech University",
+        "period": "2014 - 2016",
+        "description": "Specialized in Human-Computer Interaction and Web Technologies. Thesis on improving web accessibility for users with disabilities."
+      },
+      {
+        "degree": "Bachelor of Science in Software Engineering",
+        "institution": "State University",
+        "period": "2010 - 2014",
+        "description": "Graduated with honors. Participated in multiple hackathons and coding competitions."
+      }
+    ]
+  },
+  "projects": {
+    "featured": [
+      {
+        "title": "E-commerce Platform",
+        "description": "A full-stack e-commerce solution with payment integration and admin dashboard.",
+        "longDescription": "Developed a comprehensive e-commerce platform with features including product management, shopping cart, payment processing, and admin dashboard. Implemented real-time inventory tracking and order management system.",
+        "image": {
+          "src": "/projects/ecommerce.jpg",
+          "alt": "E-commerce Platform Screenshot"
+        },
+        "skills": [
+          "Next.js",
+          "MongoDB",
+          "Stripe",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Redux"
+        ],
+        "links": {
+          "view": "https://ecommerce-demo.com",
+          "source": "https://github.com/username/ecommerce"
+        },
+        "features": [
+          "Real-time inventory management",
+          "Secure payment processing",
+          "Admin dashboard",
+          "Responsive design",
+          "User authentication"
+        ],
+        "technologies": {
+          "frontend": [
+            "Next.js",
+            "Tailwind CSS",
+            "Redux"
+          ],
+          "backend": [
+            "Node.js",
+            "Express",
+            "MongoDB"
+          ],
+          "services": [
+            "Stripe",
+            "AWS S3"
+          ]
+        }
+      },
+      {
+        "title": "Task Management App",
+        "description": "A collaborative task management tool with real-time updates and team features.",
+        "longDescription": "Built a task management application with real-time collaboration features, team management, and project tracking. Implemented drag-and-drop interface and customizable workflows.",
+        "image": {
+          "src": "/projects/task-manager.jpg",
+          "alt": "Task Management App Screenshot"
+        },
+        "skills": [
+          "React",
+          "Firebase",
+          "Redux",
+          "Material UI",
+          "TypeScript",
+          "Firestore"
+        ],
+        "links": {
+          "view": "https://task-manager-demo.com",
+          "source": "https://github.com/username/task-manager"
+        },
+        "features": [
+          "Real-time collaboration",
+          "Team management",
+          "Customizable workflows",
+          "Drag-and-drop interface",
+          "Project analytics"
+        ],
+        "technologies": {
+          "frontend": [
+            "React",
+            "Material UI",
+            "Redux",
+            "TypeScript"
+          ],
+          "backend": [
+            "Firebase",
+            "Firestore"
+          ],
+          "services": [
+            "Firebase Auth",
+            "Firebase Storage"
+          ]
+        }
+      },
+      {
+        "title": "Health Tracking Dashboard",
+        "description": "A dashboard for monitoring health metrics with data visualization.",
+        "longDescription": "Created a comprehensive health tracking dashboard with data visualization, goal setting, and progress tracking. Integrated with various health APIs and provided personalized insights.",
+        "image": {
+          "src": "/projects/health-dashboard.jpg",
+          "alt": "Health Tracking Dashboard Screenshot"
+        },
+        "skills": [
+          "TypeScript",
+          "D3.js",
+          "Express",
+          "PostgreSQL",
+          "React",
+          "Node.js"
+        ],
+        "links": {
+          "view": "https://health-dashboard-demo.com",
+          "source": "https://github.com/username/health-dashboard"
+        },
+        "features": [
+          "Data visualization",
+          "Goal tracking",
+          "Health metrics analysis",
+          "API integrations",
+          "Personalized insights"
+        ],
+        "technologies": {
+          "frontend": [
+            "React",
+            "TypeScript",
+            "D3.js"
+          ],
+          "backend": [
+            "Node.js",
+            "Express",
+            "PostgreSQL"
+          ],
+          "services": [
+            "Health API",
+            "AWS Lambda"
+          ]
+        }
+      }
+    ],
+    "additional": [
+      {
+        "title": "Personal Finance Dashboard",
+        "description": "A dashboard for tracking personal finances with expense categorization.",
+        "longDescription": "Developed a personal finance management tool with expense tracking, budget planning, and financial analytics. Implemented secure data storage and intuitive visualization.",
+        "image": {
+          "src": "/projects/finance-dashboard.jpg",
+          "alt": "Personal Finance Dashboard Screenshot"
+        },
+        "skills": [
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Chart.js",
+          "Express"
+        ],
+        "links": {
+          "view": "https://finance-dashboard-demo.com",
+          "source": "https://github.com/username/finance-dashboard"
+        },
+        "features": [
+          "Expense tracking",
+          "Budget planning",
+          "Financial analytics",
+          "Data visualization",
+          "Secure storage"
+        ],
+        "technologies": {
+          "frontend": [
+            "React",
+            "Chart.js"
+          ],
+          "backend": [
+            "Node.js",
+            "Express",
+            "MongoDB"
+          ],
+          "services": [
+            "AWS S3",
+            "JWT Auth"
+          ]
+        }
+      },
+      {
+        "title": "Recipe Finder App",
+        "description": "Mobile-first web app that helps users find recipes based on ingredients.",
+        "longDescription": "Built a recipe discovery application with ingredient-based search, meal planning, and shopping list generation. Integrated with external recipe APIs and provided personalized recommendations.",
+        "image": {
+          "src": "/projects/recipe-finder.jpg",
+          "alt": "Recipe Finder App Screenshot"
+        },
+        "skills": [
+          "React Native",
+          "Firebase",
+          "Redux",
+          "TypeScript",
+          "Firestore"
+        ],
+        "links": {
+          "view": "https://recipe-finder-demo.com",
+          "source": "https://github.com/username/recipe-finder"
+        },
+        "features": [
+          "Ingredient-based search",
+          "Meal planning",
+          "Shopping list generation",
+          "Recipe recommendations",
+          "User favorites"
+        ],
+        "technologies": {
+          "frontend": [
+            "React Native",
+            "TypeScript",
+            "Redux"
+          ],
+          "backend": [
+            "Firebase",
+            "Firestore"
+          ],
+          "services": [
+            "Recipe API",
+            "Firebase Auth"
+          ]
+        }
+      },
+      {
+        "title": "Community Forum Platform",
+        "description": "A forum platform with user authentication and threaded discussions.",
+        "longDescription": "Created a community forum platform with user authentication, threaded discussions, and content moderation. Implemented real-time updates and rich text editing.",
+        "image": {
+          "src": "/projects/forum-platform.jpg",
+          "alt": "Community Forum Platform Screenshot"
+        },
+        "skills": [
+          "Django",
+          "PostgreSQL",
+          "React",
+          "WebSocket",
+          "Redis"
+        ],
+        "links": {
+          "view": "https://forum-platform-demo.com",
+          "source": "https://github.com/username/forum-platform"
+        },
+        "features": [
+          "User authentication",
+          "Threaded discussions",
+          "Real-time updates",
+          "Content moderation",
+          "Rich text editing"
+        ],
+        "technologies": {
+          "frontend": [
+            "React",
+            "WebSocket"
+          ],
+          "backend": [
+            "Django",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "services": [
+            "AWS S3",
+            "JWT Auth"
+          ]
+        }
+      }
+    ]
+  },
+  "contact": {
+    "email": "yvesgeno@outlook.com",
+    "phone": "+250 78450 5290",
+    "location": "Kigali, Rwanda"
+  }
+}
