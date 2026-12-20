@@ -106,7 +106,7 @@ function ProjectDetailApp({
           <SectionLabel>Tech stack</SectionLabel>
           <div className="grid gap-2 sm:grid-cols-3">
             {techGroups.map((group) => (
-              <div className="rounded-lg border bg-background/60 p-3" key={group.label}>
+              <div className="rounded-lg border bg-background p-3" key={group.label}>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                   {group.label}
                 </p>

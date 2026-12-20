@@ -12,20 +12,43 @@ type Result = {
   meta?: string;
 };
 
-const TOOLS: Record<string, { title: string; placeholder: string }> = {
-  whois: { title: "whois", placeholder: "example.com" },
-  traceroute: { title: "traceroute", placeholder: "example.com" },
-  ping: { title: "ping", placeholder: "example.com" },
-  nslookup: { title: "nslookup", placeholder: "example.com" },
+const TOOLS: Record<
+  string,
+  { title: string; placeholder: string; does: string; returns: string }
+> = {
+  whois: {
+    title: "whois",
+    placeholder: "example.com",
+    does: "Looks up who owns a domain name and when it was registered.",
+    returns: "Registrar, key dates, name servers and domain status.",
+  },
+  traceroute: {
+    title: "traceroute",
+    placeholder: "example.com",
+    does: "Shows each network hop on the way to a host.",
+    returns: "A hop list with IP address and latency for each step.",
+  },
+  ping: {
+    title: "ping",
+    placeholder: "example.com",
+    does: "Checks if a host answers and how fast it answers.",
+    returns: "Reachability, packet loss and round-trip time.",
+  },
+  nslookup: {
+    title: "nslookup",
+    placeholder: "example.com",
+    does: "Finds the DNS records for a host name.",
+    returns: "A, AAAA, MX, NS and TXT records.",
+  },
 };
 
 function ResultView({ result }: { result: Result }) {
   return (
-    <div className="space-y-4 rounded-xl border bg-background/60 p-4">
+    <div className="space-y-4 rounded-xl border bg-background p-4">
       {result.summary && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {result.summary.map((row) => (
-            <div className="rounded-lg border bg-background/70 px-3 py-2" key={row.label}>
+            <div className="rounded-lg border bg-background px-3 py-2" key={row.label}>
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{row.label}</p>
               <p className="truncate font-mono text-xs font-medium">{row.value}</p>
             </div>
@@ -33,7 +56,7 @@ function ResultView({ result }: { result: Result }) {
         </div>
       )}
       {result.fields && (
-        <dl className="divide-y rounded-lg border bg-background/70">
+        <dl className="divide-y rounded-lg border bg-background">
           {result.fields.map((row) => (
             <div className="flex items-start justify-between gap-4 px-3 py-2" key={row.label}>
               <dt className="shrink-0 text-xs text-muted-foreground">{row.label}</dt>
@@ -43,9 +66,9 @@ function ResultView({ result }: { result: Result }) {
         </dl>
       )}
       {result.table && (
-        <div className="overflow-x-auto rounded-lg border bg-background/70">
+        <div className="overflow-x-auto rounded-lg border bg-background">
           <table className="w-full text-left text-xs">
-            <thead className="border-b bg-muted/40">
+            <thead className="border-b bg-muted">
               <tr>
                 {result.table.headers.map((header) => (
                   <th className="px-3 py-2 font-medium text-muted-foreground" key={header}>
@@ -118,26 +141,34 @@ export function ToolApp({ tool }: { tool: string }) {
             </div>
           </div>
           {running ? (
-            <div className="rounded-xl border bg-background/60 p-4 text-xs text-muted-foreground">Running...</div>
+            <div className="rounded-xl border bg-background p-4 text-xs text-muted-foreground">Running...</div>
           ) : error ? (
             <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-xs text-destructive">{error}</div>
           ) : output ? (
             <ResultView result={output} />
           ) : (
-            <div className="rounded-xl border border-dashed bg-background/40 p-4 text-xs text-muted-foreground">
-              Enter a target and run.
+            <div className="space-y-3 rounded-xl border border-dashed bg-background p-4 text-xs text-muted-foreground">
+              <div>
+                <p className="font-semibold text-foreground">What it does</p>
+                <p className="mt-0.5 leading-5">{config.does}</p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">What it returns</p>
+                <p className="mt-0.5 leading-5">{config.returns}</p>
+              </div>
+              <p className="text-[11px]">Enter a domain in the box below and press Run.</p>
             </div>
           )}
         </div>
       </div>
       <form
-        className="flex shrink-0 items-center gap-2 border-t border-white/50 bg-white/65 px-3 py-2 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/60 sm:px-5"
+        className="flex shrink-0 items-center gap-2 border-t border-border bg-background px-3 py-2 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/70 sm:px-5"
         onSubmit={(event) => {
           event.preventDefault();
           void run();
         }}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border bg-background/80 px-3 py-2 focus-within:ring-2 focus-within:ring-primary/30">
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border bg-background px-3 py-2 focus-within:ring-2 focus-within:ring-primary/30">
           <TerminalIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           <input
             aria-label={`${config.title} target`}

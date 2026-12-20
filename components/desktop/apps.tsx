@@ -86,7 +86,7 @@ export function AboutApp({ data }: { data: PortfolioData }) {
         <p className="text-sm leading-7 text-muted-foreground">{profile.description}</p>
       )}
       {profile.about && (
-        <div className="rounded-lg border bg-muted/30 p-4 font-mono text-xs leading-6 text-muted-foreground">
+        <div className="rounded-lg border bg-muted p-4 font-mono text-xs leading-6 text-muted-foreground">
           <span className="text-primary">$</span> {profile.about}
         </div>
       )}
@@ -127,7 +127,7 @@ export function AboutApp({ data }: { data: PortfolioData }) {
           <div className="flex flex-wrap gap-2">
             {links.map((link, index) => (
               <a
-                className="inline-flex items-center gap-2 rounded-lg border bg-background/60 px-3 py-2 text-xs transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs transition-colors hover:border-primary/50 hover:bg-background hover:text-primary"
                 href={link.url}
                 key={`${link.platform}-${index}`}
                 rel="noopener noreferrer"
@@ -159,7 +159,7 @@ export function SkillsApp({ data }: { data: PortfolioData }) {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {categories.map((category) => (
-            <div className="rounded-xl border bg-background/60 p-4" key={category.title}>
+            <div className="rounded-xl border border-border bg-background p-4" key={category.title}>
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold">{category.title}</h3>
                 <Badge className="rounded-full" variant="secondary">
@@ -169,7 +169,7 @@ export function SkillsApp({ data }: { data: PortfolioData }) {
               <ul className="space-y-1.5">
                 {category.skills.map((skill, index) => (
                   <li
-                    className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-muted/60"
+                    className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-muted"
                     key={`${skill.name}-${index}`}
                   >
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-muted text-primary">
@@ -221,7 +221,7 @@ export function ExperienceApp({
           </h3>
           <div className="space-y-3 border-l pl-4">
             {work.map((item, index) => (
-              <article className="relative rounded-lg border bg-background/60 p-4" key={index}>
+              <article className="relative rounded-lg border border-border bg-background p-4" key={index}>
                 <span className="absolute -left-[21px] top-5 h-2 w-2 rounded-full bg-primary" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="text-sm font-semibold">{item.role}</h4>
@@ -249,7 +249,7 @@ export function ExperienceApp({
           </h3>
           <div className="space-y-3 border-l pl-4">
             {education.map((item, index) => (
-              <article className="relative rounded-lg border bg-background/60 p-4" key={index}>
+              <article className="relative rounded-lg border border-border bg-background p-4" key={index}>
                 <span className="absolute -left-[21px] top-5 h-2 w-2 rounded-full bg-primary" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="text-sm font-semibold">{item.degree}</h4>
@@ -393,7 +393,7 @@ export function ContactApp({ data }: { data: PortfolioData }) {
             {socialLinks.map((link, index) => (
               <a
                 aria-label={link.platform}
-                className="grid h-9 w-9 place-items-center rounded-lg border bg-background/60 transition-colors hover:border-primary/50 hover:text-primary"
+                className="grid h-9 w-9 place-items-center rounded-lg border bg-background transition-colors hover:border-primary/50 hover:text-primary"
                 href={link.url}
                 key={`${link.platform}-${index}`}
                 rel="noopener noreferrer"

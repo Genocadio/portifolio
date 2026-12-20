@@ -3,17 +3,9 @@
 import type React from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import {
-  FileText,
-  Home,
-  Mail,
-  Phone,
-  Signal,
-  Wifi,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { Home, Mail, Phone, Signal, Wifi, X } from "lucide-react";
 import type { PortfolioData } from "@/app/data";
+import { AppIcon, type AppIconName } from "@/components/desktop/icons";
 import type { DesktopWindowState, LauncherId } from "@/components/desktop/window";
 import { RuntimeMonitor } from "@/components/desktop/runtime-monitor";
 import { ToolsFolder } from "@/components/desktop/tools-folder";
@@ -22,8 +14,7 @@ import { ClockTime } from "@/components/desktop/clock";
 export type MobileLauncher = {
   id: LauncherId;
   label: string;
-  icon: LucideIcon;
-  gradient: string;
+  icon: AppIconName;
 };
 
 interface MobileShellProps {
@@ -115,7 +106,7 @@ function NetworkWidget({ monitorOpen, onToggle }: { monitorOpen: boolean; onTogg
     <button
       aria-expanded={monitorOpen}
       aria-label="Network monitor"
-      className="flex flex-col rounded-3xl border border-white/20 bg-white/10 p-4 text-left shadow-xl backdrop-blur-xl transition-colors active:bg-white/20 dark:border-white/10 dark:bg-white/5"
+      className="frosted-panel flex flex-col rounded-3xl p-4 text-left transition-colors dark:active:bg-white/10"
       onClick={onToggle}
       type="button"
     >
@@ -189,7 +180,7 @@ export function MobileShell({
         {avatarSrc ? (
           <Image
             alt={data.profile.avatar.alt || `${data.profile.name} photo`}
-            className="object-cover object-center opacity-85"
+            className="object-cover object-center opacity-55 saturate-100"
             fill
             priority
             sizes="100vw"
@@ -198,9 +189,9 @@ export function MobileShell({
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-background to-muted" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/85" />
-        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-sky-400/20 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-900/50 to-black/75" />
+        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" />
       </div>
 
       {/* Home screen */}
@@ -223,7 +214,7 @@ export function MobileShell({
               onToggle={() => setMonitorOpen((value) => !value)}
             />
 
-            <section className="flex flex-col rounded-3xl border border-white/20 bg-white/10 p-4 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+            <section className="frosted-panel flex flex-col rounded-3xl p-4">
               <button
                 aria-expanded={meOpen}
                 className="flex min-w-0 items-center gap-2 text-left"
@@ -256,7 +247,7 @@ export function MobileShell({
                     {aboutText}
                   </p>
                   <button
-                    className="w-full rounded-lg border bg-background/50 px-2 py-1.5 text-[10px] font-medium transition-colors active:bg-muted"
+                    className="w-full rounded-lg border border-border bg-background px-2 py-1.5 text-[10px] font-medium transition-colors active:bg-muted"
                     onClick={() => onOpenLauncher("pdf")}
                     type="button"
                   >
@@ -267,7 +258,7 @@ export function MobileShell({
               <div className="mt-auto flex items-center gap-2 pt-3">
                 <button
                   aria-label="Mail me"
-                  className="grid h-9 w-9 place-items-center rounded-full border bg-background/50 text-primary transition-colors active:bg-muted"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-background text-primary transition-colors active:bg-muted"
                   onClick={onOpenMail}
                   title="Mail me"
                   type="button"
@@ -276,7 +267,7 @@ export function MobileShell({
                 </button>
                 <button
                   aria-label="Call me"
-                  className="grid h-9 w-9 place-items-center rounded-full border bg-background/50 text-emerald-600 transition-colors active:bg-muted"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-border bg-background text-emerald-600 transition-colors active:bg-muted"
                   onClick={onOpenContact}
                   title="Call me"
                   type="button"
@@ -297,13 +288,11 @@ export function MobileShell({
               <ToolsFolder onOpenTool={onOpenTool} />
               <button
                 aria-label="Open my CV webpage"
-                className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 p-4 text-center shadow-2xl backdrop-blur-xl transition-colors active:bg-white/20 dark:border-white/10 dark:bg-white/5"
+                className="frosted-panel flex min-w-0 flex-1 flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center transition-colors dark:active:bg-white/10"
                 onClick={onOpenCv}
                 type="button"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-lg">
-                  <FileText aria-hidden="true" className="h-5 w-5" />
-                </span>
+                <AppIcon className="h-12 w-12" name="pdf" />
                 <span className="text-xs font-semibold">My CV</span>
                 <span className="text-[10px] text-muted-foreground">Open web CV</span>
               </button>
@@ -321,11 +310,7 @@ export function MobileShell({
                   onClick={() => onOpenLauncher(launcher.id)}
                   type="button"
                 >
-                  <span
-                    className={`grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_rgba(0,0,0,0.28)] ${launcher.gradient}`}
-                  >
-                    <launcher.icon aria-hidden="true" className="h-6 w-6 drop-shadow-sm" />
-                  </span>
+                  <AppIcon className="h-14 w-14" name={launcher.icon} />
                   <span className="line-clamp-1 text-[10px] font-medium text-white/90 drop-shadow">
                     {launcher.label}
                   </span>
@@ -338,18 +323,18 @@ export function MobileShell({
         {/* Dock */}
         <nav
           aria-label="Mobile dock"
-          className="absolute inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-3xl border border-white/25 bg-background/30 px-3 py-3 shadow-2xl backdrop-blur-2xl"
+          className="liquid-dock absolute inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-[1.9rem] px-3 py-3"
         >
           <div className="flex items-center justify-around">
             {dockApps.map((app) => (
               <button
                 aria-label={`Open ${app.label}`}
-                className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.28)] transition-transform duration-100 active:scale-90 ${app.gradient}`}
+                className="grid place-items-center rounded-[1.1rem] transition-transform duration-100 active:scale-90"
                 key={app.id}
                 onClick={() => onOpenLauncher(app.id)}
                 type="button"
               >
-                <app.icon aria-hidden="true" className="h-5 w-5 drop-shadow-sm" />
+                <AppIcon className="h-12 w-12" name={app.icon} />
               </button>
             ))}
           </div>
@@ -367,7 +352,7 @@ export function MobileShell({
             {renderWindow(activeWindow)}
           </div>
           {activeWindow.kind !== "browser" && (
-            <div className="shrink-0 border-t border-white/50 bg-white/65 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/60">
+            <div className="shrink-0 border-t border-border bg-background pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/70">
               <div className="flex items-center justify-between gap-2 px-2 py-1.5">
                 <button
                   aria-label="Back to home"

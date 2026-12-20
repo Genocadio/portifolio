@@ -140,10 +140,10 @@ export function DesktopWindow({
       data-desktop-window
       onPointerDown={onFocus}
       style={{ ...positionStyle, zIndex: win.z }}
-      className={`window-in fixed flex flex-col overflow-hidden rounded-xl border bg-background shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] ${
+      className={`window-in fixed flex flex-col overflow-hidden rounded-xl border shadow-[0_24px_70px_-16px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_70px_-16px_rgba(0,0,0,0.7)] ${
         active
-          ? "border-black/25 dark:border-white/25"
-          : "border-black/10 dark:border-white/10"
+          ? "border-border bg-card dark:border-white/15 dark:bg-card"
+          : "border-border bg-card dark:border-white/10 dark:bg-card/95"
       }`}
     >
       <div
@@ -151,11 +151,11 @@ export function DesktopWindow({
         onDoubleClick={() => {
           if (window.innerWidth >= 768) onToggleMaximize();
         }}
-        className={`relative flex h-10 shrink-0 select-none items-center border-b bg-muted ${
+        className={`relative flex h-10 shrink-0 select-none items-center border-b ${
           isWindows ? "justify-start pl-3 pr-24" : "justify-center px-16"
         } ${
           win.maximized ? "cursor-default" : "cursor-grab active:cursor-grabbing"
-        } ${active ? "border-black/15 dark:border-white/15" : "border-black/10 dark:border-white/10"}`}
+        } ${active ? "border-border bg-muted dark:border-white/10 dark:bg-muted/60" : "border-border bg-muted dark:border-white/10 dark:bg-muted/40"}`}
       >
         <div className={`group absolute ${isWindows ? "right-3" : "left-3"} flex items-center gap-2`}>
           {isWindows ? (
@@ -224,7 +224,7 @@ export function DesktopWindow({
           {win.title}
         </span>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-background">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-card">{children}</div>
     </section>
   );
 }

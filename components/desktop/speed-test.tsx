@@ -368,7 +368,7 @@ export function SpeedControl() {
       <button
         aria-expanded={open}
         aria-label={`Internet speed. Download ${down === null ? "measuring" : `${down.toFixed(1)} megabits per second`}. Upload ${up === null ? "measuring" : `${up.toFixed(1)} megabits per second`}. Ping ${ping === null ? "measuring" : `${Math.round(ping)} milliseconds`}.`}
-        className="touch-target flex h-7 items-center gap-2 rounded-full border border-border/50 bg-background/50 px-2.5 font-mono text-[10px] text-muted-foreground backdrop-blur transition-colors hover:border-primary/40 hover:text-foreground"
+        className="touch-target flex h-7 items-center gap-2 rounded-full border border-border bg-background px-2.5 font-mono text-[10px] text-muted-foreground backdrop-blur transition-colors hover:border-primary/40 hover:text-foreground"
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
@@ -393,7 +393,7 @@ export function SpeedControl() {
       </button>
 
       {open && (
-        <div className="fixed right-2 top-12 z-[960] max-h-[calc(100dvh-4rem)] w-80 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border border-border/60 bg-popover/95 p-4 text-popover-foreground shadow-2xl backdrop-blur-xl">
+        <div className="fixed right-2 top-12 z-[960] max-h-[calc(100dvh-4rem)] w-80 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-popover-foreground shadow-2xl backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
               <Gauge aria-hidden="true" className="h-4 w-4" />
@@ -439,7 +439,7 @@ export function SpeedControl() {
                 </p>
               )}
             </div>
-            <div className="rounded-xl border bg-background/50 p-3">
+            <div className="rounded-xl border bg-background p-3">
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Ping
               </p>
@@ -448,7 +448,7 @@ export function SpeedControl() {
                 <span className="ml-1 text-xs font-normal text-muted-foreground">ms</span>
               </p>
             </div>
-            <div className="rounded-xl border bg-background/50 p-3">
+            <div className="rounded-xl border bg-background p-3">
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 Jitter
               </p>
@@ -482,7 +482,7 @@ export function SpeedControl() {
             </p>
           )}
 
-          <div className="mt-3 space-y-1.5 rounded-xl border bg-background/50 p-3">
+          <div className="mt-3 space-y-1.5 rounded-xl border bg-background p-3">
             <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
               Connection details
               <Info aria-hidden="true" className="h-3 w-3" />

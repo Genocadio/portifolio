@@ -5,26 +5,19 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import {
-  Activity,
   Bot,
-  Briefcase,
   Check,
   Compass,
-  FileText,
-  Folder,
   FolderOpen,
-  Layers,
   Mail,
   Moon,
   RefreshCw,
   Sun,
   Terminal,
   User,
-  Wrench,
-  type LucideIcon,
 } from "lucide-react";
 import type { PortfolioData } from "@/app/data";
-import { isHttpUrl } from "@/components/desktop/icons";
+import { AppIcon, isHttpUrl, type AppIconName } from "@/components/desktop/icons";
 import { AppErrorBoundary } from "@/components/desktop/app-error-boundary";
 import { Menubar } from "@/components/desktop/menubar";
 import {
@@ -40,7 +33,7 @@ import {
   ExplorerApp,
   type ExplorerFolder,
 } from "@/components/desktop/explorer-app";
-import { ToolsFolder } from "@/components/desktop/tools-folder";
+import { AppLauncher } from "@/components/desktop/app-launcher";
 import { RuntimeMonitor } from "@/components/desktop/runtime-monitor";
 import { MobileShell } from "@/components/desktop/mobile-shell";
 import { ClockDate, ClockTime } from "@/components/desktop/clock";
@@ -102,8 +95,7 @@ type Launcher = {
   id: LauncherId;
   windowId: string;
   label: string;
-  icon: LucideIcon;
-  gradient: string;
+  icon: AppIconName;
 };
 
 function hostOf(url: string) {
@@ -126,15 +118,13 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
         id: "about",
         windowId: "explorer:about",
         label: "About",
-        icon: User,
-        gradient: "from-sky-500 to-blue-600",
+        icon: "about",
       },
       {
         id: "projects",
         windowId: "explorer:projects",
         label: "Projects",
-        icon: Folder,
-        gradient: "from-amber-400 to-orange-500",
+        icon: "projects",
       },
     ],
     [],
@@ -146,43 +136,37 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
         id: "explorer",
         windowId: "explorer",
         label: "Explorer",
-        icon: FolderOpen,
-        gradient: "from-sky-400 to-blue-600",
+        icon: "explorer",
       },
       {
         id: "browser",
         windowId: "browser",
         label: "Browser",
-        icon: Compass,
-        gradient: "from-cyan-400 to-blue-600",
+        icon: "browser",
       },
       {
         id: "terminal",
         windowId: "terminal",
         label: "Terminal",
-        icon: Terminal,
-        gradient: "from-zinc-600 to-zinc-900",
+        icon: "terminal",
       },
       {
         id: "mail",
         windowId: "mail",
         label: "Mail",
-        icon: Mail,
-        gradient: "from-sky-400 to-indigo-600",
+        icon: "mail",
       },
       {
         id: "pdf",
         windowId: "pdf",
         label: "PDF viewer",
-        icon: FileText,
-        gradient: "from-red-500 to-rose-700",
+        icon: "pdf",
       },
       {
         id: "taskmanager",
         windowId: "taskmanager",
         label: "Task manager",
-        icon: Activity,
-        gradient: "from-emerald-500 to-teal-600",
+        icon: "taskmanager",
       },
     ];
     if (chatAvailable) {
@@ -190,8 +174,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
         id: "chat",
         windowId: "chat",
         label: "AI chat",
-        icon: Bot,
-        gradient: "from-fuchsia-500 to-violet-600",
+        icon: "chat",
       });
     }
     return list;
@@ -200,6 +183,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
   const [windows, setWindows] = useState<DesktopWindowState[]>([]);
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
+  const [startOpen, setStartOpen] = useState(false);
   const [dockAutoHide, setDockAutoHide] = useState(false);
   // Stay empty until the screen size is known, so phones never flash the desktop layout.
   const [layout, setLayout] = useState<"pending" | "mobile" | "desktop">("pending");
@@ -773,7 +757,11 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
       </div>
 
       {/* Menubar */}
-      <Menubar data={data} onOpenAbout={() => openExplorer("about")} />
+      <Menubar
+        data={data}
+        onOpenAbout={() => openExplorer("about")}
+        onOpenCv={() => openBrowser("/cv", "CV")}
+      />
 
       {/* Desktop folders */}
       <div
@@ -792,19 +780,18 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
               type="button"
             >
               <span
-                className={`grid h-12 w-12 place-items-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-xl transition-transform dark:border-white/10 dark:bg-white/5 ${
-                  active ? "ring-2 ring-white ring-offset-2 ring-offset-black/30" : ""
+                className={`inline-flex rounded-[1.15rem] transition-transform ${
+                  active ? "ring-2 ring-primary ring-offset-2 ring-offset-white/30 dark:ring-white dark:ring-offset-black/40" : ""
                 }`}
               >
-                <launcher.icon aria-hidden="true" className="h-5 w-5 drop-shadow-sm" />
+                <AppIcon className="h-12 w-12" name={launcher.icon} />
               </span>
-              <span className="rounded-md bg-black/45 px-1.5 py-0.5 text-[11px] font-medium leading-tight text-white backdrop-blur-sm">
+              <span className="mt-1 text-center text-[11px] font-medium leading-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.85)]">
                 {launcher.label}
               </span>
             </button>
           );
         })}
-        <ToolsFolder onOpenTool={openTool} />
       </div>
 
       {/* Widgets */}
@@ -812,7 +799,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
         className="pointer-events-none absolute right-3 top-14 z-10 hidden w-56 space-y-2 md:block lg:right-5 lg:top-16 lg:w-64 lg:space-y-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain pr-1 pb-20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         data-desktop-ui
       >
-        <TiltCard className="rounded-2xl border border-border/60 bg-background/60 p-3 shadow-xl backdrop-blur-xl lg:p-4">
+        <TiltCard className="frosted-panel rounded-2xl p-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             Local time
           </p>
@@ -824,7 +811,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
           </p>
         </TiltCard>
 
-        <div className="pointer-events-auto rounded-2xl border border-border/60 bg-background/60 p-3 shadow-xl backdrop-blur-xl lg:p-4">
+        <div className="frosted-panel pointer-events-auto rounded-2xl p-4">
           <div className="flex items-center gap-3">
             <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border bg-muted">
               {avatarSrc ? (
@@ -854,14 +841,14 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
           )}
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
-              className="rounded-lg border bg-background/60 px-2 py-1.5 font-mono text-[11px] transition-colors hover:border-primary/50 hover:text-primary"
+              className="rounded-lg border border-border bg-background px-2 py-1.5 font-mono text-[11px] transition-colors hover:border-primary/50 hover:bg-background hover:text-primary dark:bg-white/5"
               onClick={() => openLauncher("mail")}
               type="button"
             >
               mail me
             </button>
             <button
-              className="rounded-lg border bg-background/60 px-2 py-1.5 font-mono text-[11px] transition-colors hover:border-primary/50 hover:text-primary"
+              className="rounded-lg border border-border bg-background px-2 py-1.5 font-mono text-[11px] transition-colors hover:border-primary/50 hover:bg-background hover:text-primary dark:bg-white/5"
               onClick={() => openExplorer("contact")}
               type="button"
             >
@@ -912,7 +899,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
       {/* Dock */}
       <nav
         aria-label="Desktop dock"
-        className={`fixed bottom-3 left-1/2 z-[950] max-w-[calc(100vw-1rem)] -translate-x-1/2 rounded-2xl border border-white/25 bg-background/25 px-1.5 py-1.5 shadow-2xl backdrop-blur-2xl transition-all duration-300 ease-out dark:border-white/10 sm:px-2 sm:py-2 ${
+        className={`liquid-dock fixed bottom-3 left-1/2 z-[950] max-w-[calc(100vw-1rem)] -translate-x-1/2 rounded-[1.9rem] px-2 py-2 transition-all duration-300 ease-out sm:px-3 ${
           dockAutoHide && !dockRevealed && contextMenu?.kind !== "dock"
             ? "pointer-events-none translate-y-[calc(100%+1.5rem)] opacity-0"
             : "translate-y-0 opacity-100"
@@ -949,8 +936,8 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
                   </span>
                   <button
                     aria-label={`Open ${launcher.label}`}
-                    className={`dock-icon grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_rgba(0,0,0,0.28)] sm:h-10 sm:w-10 ${launcher.gradient} ${
-                      active ? "ring-2 ring-white/80" : ""
+                    className={`dock-icon grid place-items-center rounded-[1.1rem] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                      active ? "scale-110" : ""
                     }`}
                     onClick={() =>
                       launcher.id === "about"
@@ -960,10 +947,16 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
                     style={{ transformStyle: "preserve-3d" }}
                     type="button"
                   >
-                    <launcher.icon aria-hidden="true" className="h-4 w-4 drop-shadow-sm" />
+                    <AppIcon className="h-11 w-11 sm:h-12 sm:w-12" name={launcher.icon} />
                   </button>
                   {open && (
-                    <span className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-white shadow-[0_0_4px_rgba(0,0,0,0.5)]" />
+                    <span
+                      className={`absolute -bottom-1 left-1/2 h-1 -translate-x-1/2 rounded-full shadow-[0_0_4px_rgba(0,0,0,0.35)] ${
+                        active
+                          ? "w-3.5 bg-sky-500 dark:bg-white"
+                          : "w-1 bg-foreground/70 dark:bg-white/80"
+                      }`}
+                    />
                   )}
                 </div>
               );
@@ -971,15 +964,37 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
             return (
               <>
                 {apps.map(renderDockIcon)}
-                <span className="mx-0.5 hidden h-8 w-px self-center bg-white/30 sm:mx-1 sm:block" />
+                <span className="mx-0.5 hidden h-8 w-px self-center bg-foreground/15 dark:bg-white/20 sm:mx-1 sm:block" />
                 <div className="hidden items-end gap-0.5 sm:flex sm:gap-1.5">
                   {folders.map(renderDockIcon)}
+                </div>
+                <span className="mx-0.5 hidden h-8 w-px self-center bg-foreground/15 dark:bg-white/20 sm:mx-1 sm:block" />
+                <div className="group relative shrink-0">
+                  <span className="pointer-events-none absolute -top-8 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2 py-1 font-mono text-[10px] text-popover-foreground shadow group-hover:block">
+                    Launcher
+                  </span>
+                  <button
+                    aria-label="Open app launcher"
+                    className="dock-icon grid place-items-center rounded-[1.1rem] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-sky-500"
+                    onClick={() => setStartOpen(true)}
+                    type="button"
+                  >
+                    <AppIcon className="h-11 w-11 sm:h-12 sm:w-12" name="launchpad" />
+                  </button>
                 </div>
               </>
             );
           })()}
         </div>
       </nav>
+
+      <AppLauncher
+        apps={[...apps, ...folders].map(({ id, label, icon }) => ({ id, label, icon }))}
+        onClose={() => setStartOpen(false)}
+        onOpenLauncher={openLauncher}
+        onOpenTool={openTool}
+        open={startOpen}
+      />
 
       {/* Desktop context menu */}
       {contextMenu && (
@@ -993,7 +1008,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
             onPointerDown={() => setContextMenu(null)}
           />
           <div
-            className="fixed z-[980] w-52 rounded-xl border border-border/60 bg-popover/95 p-1.5 text-popover-foreground shadow-2xl backdrop-blur-xl"
+            className="fixed z-[980] w-52 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-[0_20px_50px_-12px_rgba(0,0,0,0.25)] backdrop-blur-2xl dark:border-white/10"
             role="menu"
             style={{ left: contextMenu.x, top: contextMenu.y }}
           >
@@ -1010,7 +1025,7 @@ export function Desktop({ data, chatAvailable }: DesktopProps) {
                     className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${
                       dockAutoHide
                         ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-background/60"
+                        : "border-border bg-background"
                     }`}
                   >
                     {dockAutoHide && <Check aria-hidden="true" className="h-3 w-3" />}

@@ -341,7 +341,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
   const sentList = sent;
 
   const sidebar = (
-    <aside className="hidden w-44 shrink-0 flex-col border-r bg-muted/40 sm:flex">
+    <aside className="hidden w-44 shrink-0 flex-col border-r bg-muted sm:flex">
       <div className="flex items-center gap-2 px-3 py-2.5">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 text-white shadow">
           <Mail aria-hidden="true" className="h-3.5 w-3.5" />
@@ -349,7 +349,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
         <span className="text-sm font-bold tracking-tight">Mail</span>
       </div>
       {account && (
-        <div className="mx-3 mb-2 flex items-center gap-2 rounded-lg border bg-background/70 px-2 py-1.5">
+        <div className="mx-3 mb-2 flex items-center gap-2 rounded-lg border bg-background px-2 py-1.5">
           <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
             {initialOf(account.name || account.email)}
           </span>
@@ -418,7 +418,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
       {sidebar}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {/* Mobile folder tabs */}
-        <div className="flex items-center gap-1 border-b bg-muted/40 px-2 py-1.5 sm:hidden">
+        <div className="flex items-center gap-1 border-b bg-muted px-2 py-1.5 sm:hidden">
           <button
             className={`flex items-center gap-1 rounded-md px-2 py-1 text-[11px] ${
               view.startsWith("inbox") ? "bg-sky-500/15 font-semibold text-sky-700 dark:text-sky-300" : ""
@@ -452,7 +452,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
           </button>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 border-b bg-muted/60 px-3 py-2">
+        <div className="flex shrink-0 items-center gap-2 border-b bg-muted px-3 py-2">
           {view === "inbox-read" || view === "sent-read" ? (
             <button
               className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
@@ -510,7 +510,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
               const unread = !readIds.includes(item.id);
               return (
                 <button
-                  className="flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left transition-colors hover:bg-muted/50"
+                  className="flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left transition-colors hover:bg-muted"
                   key={item.id}
                   onClick={() => openInboxMessage(item)}
                   type="button"
@@ -557,7 +557,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
             ) : (
               sentList.map((item) => (
                 <button
-                  className="flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left transition-colors hover:bg-muted/50"
+                  className="flex w-full items-start gap-2.5 border-b px-3 py-2.5 text-left transition-colors hover:bg-muted"
                   key={item.id}
                   onClick={() => {
                     setActiveId(item.id);
@@ -764,7 +764,7 @@ export function MailApp({ data, composeSignal }: MailAppProps) {
               placeholder={`Write your message to ${ownerName}…`}
               value={message}
             />
-            <div className="flex shrink-0 flex-wrap items-center gap-2 border-t bg-muted/40 px-3 py-2 sm:px-4">
+            <div className="flex shrink-0 flex-wrap items-center gap-2 border-t bg-muted px-3 py-2 sm:px-4">
               <Button disabled={sending || !ownerEmail} size="sm" type="submit">
                 <Send aria-hidden="true" className="h-3.5 w-3.5" />
                 {sending ? "Sending…" : "Send"}

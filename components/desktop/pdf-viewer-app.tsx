@@ -215,7 +215,7 @@ function RecentRow({
 }) {
   const kind = kindOf(name, url);
   return (
-    <div className="flex items-center gap-1 rounded-xl border bg-background/70 pr-1.5 transition-colors hover:bg-background">
+    <div className="flex items-center gap-1 rounded-xl border bg-background pr-1.5 transition-colors hover:bg-background">
       <button
         className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         onClick={onOpen}
@@ -405,7 +405,7 @@ function PdfDocumentView({ url, zoom }: { url: string; zoom: number }) {
       <div className="flex h-full flex-col items-center justify-center gap-2 p-8 text-xs text-muted-foreground">
         <span>Loading PDF{progress > 0 ? `… ${progress}%` : "..."}</span>
         {progress > 0 && (
-          <span className="h-1 w-36 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+          <span className="h-1 w-36 overflow-hidden rounded-full bg-foreground/10 dark:bg-white/10">
             <span
               className="block h-full rounded-full bg-red-500 transition-[width] duration-200"
               style={{ width: `${progress}%` }}
@@ -586,7 +586,7 @@ export function PdfViewerApp({
 
   if (!active) {
     return (
-      <div className="h-full overflow-y-auto bg-muted/40">
+      <div className="h-full overflow-y-auto bg-muted">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg">
@@ -602,7 +602,7 @@ export function PdfViewerApp({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <button
-              className="flex items-center gap-3 rounded-2xl border border-dashed border-border bg-background/70 p-4 text-left transition-colors hover:border-primary/50 hover:bg-background"
+              className="flex items-center gap-3 rounded-2xl border border-dashed border-border bg-background p-4 text-left transition-colors hover:border-primary/50 hover:bg-background"
               onClick={() => inputRef.current?.click()}
               type="button"
             >
@@ -618,7 +618,7 @@ export function PdfViewerApp({
             </button>
 
             <form
-              className="flex flex-col justify-center gap-1.5 rounded-2xl border bg-background/70 p-4"
+              className="flex flex-col justify-center gap-1.5 rounded-2xl border bg-background p-4"
               onSubmit={openFromUrl}
             >
               <label className="text-sm font-semibold" htmlFor="pdf-url-input">
@@ -702,7 +702,7 @@ export function PdfViewerApp({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-muted/40">
+    <div className="flex h-full min-h-0 flex-col bg-muted">
       <div
         className={`${mobile ? "hidden" : "hidden sm:flex"} shrink-0 items-center gap-2 border-b bg-muted px-3 py-1.5`}
       >
@@ -817,7 +817,7 @@ export function PdfViewerApp({
       {/* Mobile bottom toolbar */}
       {!inBrowser && (
         <div
-          className={`${mobile ? "flex" : "flex sm:hidden"} shrink-0 items-center justify-around border-t border-white/50 bg-white/65 px-2 py-1.5 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/60`}
+          className={`${mobile ? "flex" : "flex sm:hidden"} shrink-0 items-center justify-around border-t border-border bg-background px-2 py-1.5 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/70`}
         >
           {kind === "pdf" && (
             <>

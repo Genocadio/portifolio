@@ -72,7 +72,7 @@ export function ChatApp({ name }: { name: string }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center gap-2 border-b bg-muted/30 px-4 py-2">
+      <div className="flex items-center gap-2 border-b bg-muted px-4 py-2">
         <span className="relative grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-primary">
           <Bot aria-hidden="true" className="h-4 w-4" />
           <span className="absolute -bottom-0 -right-0 h-2.5 w-2.5 rounded-full border-2 border-background bg-emerald-500" />
@@ -107,7 +107,7 @@ export function ChatApp({ name }: { name: string }) {
           <div className="flex flex-wrap gap-2 pt-1">
             {SUGGESTIONS.map((suggestion) => (
               <button
-                className="rounded-full border bg-background/60 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="rounded-full border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
                 key={suggestion}
                 onClick={() => void send(suggestion)}
                 type="button"

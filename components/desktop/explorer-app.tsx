@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FileText,
   FolderOpen,
@@ -495,79 +495,105 @@ function buildItems({
   ];
 }
 
-function ItemInfo({ item }: { item: ExplorerItem }) {
+function QuickLook({
+  item,
+  onClose,
+}: {
+  item: ExplorerItem;
+  onClose: () => void;
+}) {
   const Icon = item.icon;
   return (
-    <div className="space-y-3">
-      {item.preview && (
-        <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted">
-          <SmartImage alt={item.name} src={item.preview} />
-        </div>
-      )}
-      <div className="flex items-start gap-2.5">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${toneOf(Icon)}`}>
-          <Icon aria-hidden="true" className="h-5 w-5" />
-        </span>
-        <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            {item.kind}
-          </p>
-          <h2 className="mt-0.5 break-words text-base font-bold tracking-tight">{item.name}</h2>
-        </div>
-      </div>
-      {item.description && (
-        <p className="text-xs leading-6 text-muted-foreground">{item.description}</p>
-      )}
-      {item.meta && item.meta.length > 0 && (
-        <dl className="grid gap-2 rounded-xl border bg-background p-3 text-xs">
-          {item.meta.map((entry) => (
-            <div className="grid grid-cols-[72px_1fr] gap-2" key={entry.label}>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                {entry.label}
-              </dt>
-              <dd className="break-all text-foreground">{entry.value}</dd>
+    <div
+      aria-label={`Quick Look: ${item.name}`}
+      aria-modal="true"
+      className="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/40 p-3 backdrop-blur-sm"
+      role="dialog"
+    >
+      <button
+        aria-label="Close Quick Look"
+        className="absolute inset-0 cursor-default"
+        onClick={onClose}
+        type="button"
+      />
+      <div className="window-in relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-2xl">
+        {item.preview ? (
+          <div className="relative aspect-video w-full overflow-hidden rounded-xl border bg-muted">
+            <SmartImage alt={item.name} src={item.preview} />
+          </div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${toneOf(Icon)}`}>
+              <Icon aria-hidden="true" className="h-7 w-7" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                {item.kind}
+              </p>
+              <h2 className="break-words text-base font-bold tracking-tight">{item.name}</h2>
             </div>
-          ))}
-        </dl>
-      )}
-      {item.tags && item.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {item.tags.slice(0, 12).map((tag, index) => (
-            <Badge key={`${tag}-${index}`} variant="secondary">
-              {tag}
-            </Badge>
+          </div>
+        )}
+        {item.preview && (
+          <div className="mt-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              {item.kind}
+            </p>
+            <h2 className="break-words text-base font-bold tracking-tight">{item.name}</h2>
+          </div>
+        )}
+        {item.description && (
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.description}</p>
+        )}
+        {item.meta && item.meta.length > 0 && (
+          <dl className="mt-3 grid gap-1 rounded-xl border bg-background p-2.5 text-xs">
+            {item.meta.slice(0, 4).map((entry) => (
+              <div className="grid grid-cols-[72px_1fr] gap-2" key={entry.label}>
+                <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  {entry.label}
+                </dt>
+                <dd className="break-all text-foreground">{entry.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {item.onOpen && item.openLabel && (
+            <Button
+              onClick={() => {
+                onClose();
+                item.onOpen?.();
+              }}
+              size="sm"
+              type="button"
+            >
+              {item.openLabel}
+            </Button>
+          )}
+          {item.href && (
+            <Button asChild size="sm" type="button" variant={item.onOpen ? "outline" : "default"}>
+              <a
+                href={item.href}
+                rel={isHttpUrl(item.href) ? "noopener noreferrer" : undefined}
+                target={isHttpUrl(item.href) ? "_blank" : undefined}
+              >
+                {item.hrefLabel ?? "Open"}
+              </a>
+            </Button>
+          )}
+          {item.actions?.map((action) => (
+            <Button
+              key={action.label}
+              onClick={action.run}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <action.icon aria-hidden="true" className="h-3.5 w-3.5" />
+              {action.label}
+            </Button>
           ))}
         </div>
-      )}
-      <div className="flex flex-wrap gap-2">
-        {item.onOpen && item.openLabel && (
-          <Button onClick={item.onOpen} size="sm" type="button">
-            {item.openLabel}
-          </Button>
-        )}
-        {item.href && (
-          <Button asChild size="sm" type="button" variant={item.onOpen ? "outline" : "default"}>
-            <a
-              href={item.href}
-              rel={isHttpUrl(item.href) ? "noopener noreferrer" : undefined}
-              target={isHttpUrl(item.href) ? "_blank" : undefined}
-            >
-              {item.hrefLabel ?? "Open"}
-            </a>
-          </Button>
-        )}
-        {item.actions?.map((action) => (
-          <Button
-            key={action.label}
-            onClick={action.run}
-            size="sm"
-            type="button"
-            variant="outline"
-          >
-            <action.icon aria-hidden="true" className="h-3.5 w-3.5" />
-            {action.label}
-          </Button>
-        ))}
       </div>
     </div>
   );
@@ -595,6 +621,7 @@ export function ExplorerApp({
   onOpenTool,
 }: ExplorerAppProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [quickLookId, setQuickLookId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const items = buildItems({
     folder,
@@ -606,8 +633,29 @@ export function ExplorerApp({
     onOpenMail,
     onOpenTool,
   });
-  const selected = items.find((item) => item.id === selectedId) ?? null;
+  const quickLook = items.find((item) => item.id === quickLookId) ?? null;
   const meta = EXPLORER_META[folder];
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (event.key === " " && !event.repeat) {
+        if (quickLookId) {
+          event.preventDefault();
+          setQuickLookId(null);
+        } else if (selectedId) {
+          event.preventDefault();
+          setQuickLookId(selectedId);
+        }
+      } else if (event.key === "Escape" && quickLookId) {
+        event.preventDefault();
+        setQuickLookId(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedId, quickLookId]);
   const controls = (
     <div className="ml-auto flex items-center gap-1.5">
       <div className="flex items-center rounded-md border bg-background p-0.5">
@@ -645,15 +693,15 @@ export function ExplorerApp({
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background sm:flex-row">
+    <div className="relative flex h-full min-h-0 flex-col bg-background sm:flex-row">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="hidden items-center gap-2 border-b bg-muted/60 px-3 py-1.5 sm:flex">
+        <div className="hidden items-center gap-2 border-b bg-muted px-3 py-1.5 sm:flex">
           <FolderOpen aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-500" />
           <span className="truncate text-xs font-semibold">{meta.title}</span>
           {controls}
         </div>
         {viewMode === "list" && (
-          <div className="hidden grid-cols-[1fr_130px] gap-2 border-b bg-muted/30 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:grid">
+          <div className="hidden grid-cols-[1fr_130px] gap-2 border-b bg-muted px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:grid">
             <span>Name</span>
             <span>Kind</span>
           </div>
@@ -673,12 +721,10 @@ export function ExplorerApp({
                       className={`flex h-full w-full flex-col items-center gap-2 rounded-xl border p-3 text-center transition-colors ${
                         active
                           ? "border-sky-500/60 bg-sky-500/10 ring-1 ring-sky-500/40"
-                          : "border-border/60 bg-background hover:bg-muted/60"
+                          : "border-border bg-background hover:bg-muted"
                       }`}
-                      onClick={() => {
-                        setSelectedId(item.id);
-                        item.onOpen?.();
-                      }}
+                      onClick={() => setSelectedId(item.id)}
+                      onDoubleClick={() => item.onOpen?.()}
                       type="button"
                     >
                       {item.preview ? (
@@ -713,12 +759,10 @@ export function ExplorerApp({
                       className={`grid w-full grid-cols-[1fr_auto] items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors sm:grid-cols-[1fr_130px] ${
                         active
                           ? "bg-sky-500/15 ring-1 ring-sky-500/40"
-                          : "hover:bg-muted/70"
+                          : "hover:bg-muted"
                       }`}
-                      onClick={() => {
-                        setSelectedId(item.id);
-                        item.onOpen?.();
-                      }}
+                      onClick={() => setSelectedId(item.id)}
+                      onDoubleClick={() => item.onOpen?.()}
                       type="button"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
@@ -745,30 +789,16 @@ export function ExplorerApp({
           )}
         </div>
         {/* Mobile bottom bar: folder title and view controls */}
-        <div className="flex shrink-0 items-center gap-2 border-t bg-muted/60 px-3 py-1.5 sm:hidden">
+        <div className="flex shrink-0 items-center gap-2 border-t bg-muted px-3 py-1.5 sm:hidden">
           <FolderOpen aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-500" />
           <span className="truncate text-xs font-semibold">{meta.title}</span>
           {controls}
         </div>
       </div>
 
-      <div
-        className={`${
-          selected ? "block" : "hidden sm:block"
-        } min-h-0 max-h-[45%] shrink-0 overflow-y-auto border-t bg-muted/30 p-3 sm:max-h-none sm:w-64 sm:border-l sm:border-t-0 sm:p-4 lg:w-72`}
-      >
-        {selected ? (
-          <ItemInfo item={selected} />
-        ) : (
-          <div className="flex h-full min-h-[140px] flex-col items-center justify-center gap-2 text-center">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-white shadow">
-              <FolderOpen aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <p className="text-sm font-medium">Nothing selected</p>
-            <p className="max-w-xs text-xs leading-5 text-muted-foreground">{meta.hint}</p>
-          </div>
-        )}
-      </div>
+      {quickLook && (
+        <QuickLook item={quickLook} onClose={() => setQuickLookId(null)} />
+      )}
     </div>
   );
 }

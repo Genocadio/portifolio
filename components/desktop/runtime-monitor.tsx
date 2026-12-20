@@ -143,21 +143,21 @@ export function RuntimeMonitor() {
   ];
 
   return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 p-4 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+    <div className="frosted-panel rounded-2xl p-4">
       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
         App Monitor
       </p>
       <div className="mt-3 grid min-w-0 grid-cols-3 gap-2">
         {metrics.map((metric) => {
           return (
-            <div className="group relative flex min-w-0 flex-col items-center justify-center rounded-lg border bg-background/60 px-1 py-2 text-center" key={metric.id}>
+            <div className="group relative flex min-w-0 flex-col items-center justify-center rounded-lg border border-border bg-background px-1 py-2 text-center" key={metric.id}>
               <span className="break-words text-[10px] font-medium leading-tight text-muted-foreground group-hover:text-foreground">
                 {metric.label}
               </span>
               <span className="font-mono text-sm font-semibold text-primary">
                 {metric.value}
               </span>
-              <span className="pointer-events-none absolute -top-2 left-1/2 z-20 hidden w-48 -translate-x-1/2 -translate-y-full rounded-lg border bg-popover px-2 py-1.5 text-[10px] leading-snug text-popover-foreground shadow-lg group-hover:block">
+              <span className="pointer-events-none absolute -top-2 left-1/2 z-20 hidden w-48 -translate-x-1/2 -translate-y-full rounded-lg border border-border bg-popover px-2 py-1.5 text-[10px] leading-snug text-popover-foreground shadow-lg group-hover:block">
                 <span className="block font-medium">{metric.label}</span>
                 <span className="block text-muted-foreground">{metric.description}</span>
               </span>

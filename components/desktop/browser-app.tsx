@@ -430,7 +430,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
       }}
     >
       <div
-        className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border bg-background/80 px-3 focus-within:ring-2 focus-within:ring-primary/30 ${inputClass}`}
+        className={`flex min-w-0 flex-1 items-center gap-2 rounded-full border bg-background px-3 focus-within:ring-2 focus-within:ring-primary/30 ${inputClass}`}
       >
         <Lock aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
         <input
@@ -455,7 +455,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
     <div className="group relative w-[88px] sm:w-[104px]" key={bookmark.id}>
       <button
         aria-label={`Open ${bookmark.title}`}
-        className="flex w-full flex-col items-center gap-2 rounded-2xl border border-white/50 bg-white/45 p-3 text-center shadow-[0_8px_24px_rgba(15,23,42,0.07)] backdrop-blur-xl transition-all hover:border-white/80 hover:bg-white/75 hover:shadow-[0_10px_28px_rgba(15,23,42,0.12)] focus:border-white/80 focus:bg-white/75 focus:outline-none dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+        className="flex w-full flex-col items-center gap-2 rounded-2xl border border-border bg-background p-3 text-center shadow-[0_8px_24px_rgba(15,23,42,0.07)] backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-background hover:shadow-[0_10px_28px_rgba(15,23,42,0.12)] focus:border-primary/30 focus:bg-background focus:outline-none dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
         onClick={() => go(bookmark.url)}
         type="button"
       >
@@ -465,7 +465,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
         </span>
       </button>
       {/* Hover details */}
-      <div className="pointer-events-none absolute left-1/2 top-[calc(100%+2px)] z-40 hidden w-52 -translate-x-1/2 rounded-xl border border-white/60 bg-white/85 p-3 text-left shadow-xl backdrop-blur-xl group-hover:block group-focus-within:block dark:border-white/10 dark:bg-slate-900/85">
+      <div className="pointer-events-none absolute left-1/2 top-[calc(100%+2px)] z-40 hidden w-52 -translate-x-1/2 rounded-xl border border-border bg-popover p-3 text-left shadow-xl backdrop-blur-xl group-hover:block group-focus-within:block dark:border-white/10 dark:bg-slate-900/85">
         <p className="truncate text-xs font-semibold">{bookmark.title}</p>
         <p className="truncate font-mono text-[10px] text-sky-600 dark:text-sky-400">
           {bookmark.host === "local" ? "local page" : bookmark.host}
@@ -477,7 +477,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
           <div className="mt-2 flex flex-wrap gap-1">
             {bookmark.tags.map((tag) => (
               <span
-                className="rounded-full bg-muted/80 px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground"
+                className="rounded-full bg-muted px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground"
                 key={tag}
               >
                 {tag}
@@ -493,7 +493,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
     <div className="flex h-full min-h-0 flex-col bg-gradient-to-br from-sky-100 via-indigo-50 to-rose-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
       {/* Desktop Safari toolbar */}
       <div
-        className={`${mobile ? "hidden" : "hidden md:flex"} shrink-0 items-center gap-1.5 border-b border-white/50 bg-white/55 px-3 py-2 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/50`}
+        className={`${mobile ? "hidden" : "hidden md:flex"} shrink-0 items-center gap-1.5 border-b border-border bg-background px-3 py-2 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/70`}
       >
         {backBtn()}
         {forwardBtn()}
@@ -556,7 +556,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
         <div className="relative min-h-0 flex-1 overflow-y-auto p-4 sm:p-8">
           {/* Frosted glass backdrop */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(56,189,248,0.35),transparent_45%),radial-gradient(circle_at_85%_10%,rgba(244,114,182,0.28),transparent_45%),radial-gradient(circle_at_50%_100%,rgba(129,140,248,0.3),transparent_55%)]" />
-          <div className="relative mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-white/60 bg-white/40 p-4 shadow-[0_18px_50px_rgba(15,23,42,0.1)] backdrop-blur-2xl sm:p-6 dark:border-white/10 dark:bg-white/5">
+          <div className="relative mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-border bg-background p-4 shadow-[0_18px_50px_rgba(15,23,42,0.1)] backdrop-blur-2xl sm:p-6 dark:border-white/10 dark:bg-white/5">
             {/* Homepage brand */}
             <div className="flex flex-col items-center text-center">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-lg">
@@ -571,7 +571,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
             {/* Search with suggestions */}
             <div className="relative mt-5 w-full max-w-xl">
               <form
-                className="flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl focus-within:ring-2 focus-within:ring-primary/30 dark:border-white/10 dark:bg-white/10"
+                className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl focus-within:ring-2 focus-within:ring-primary/30 dark:border-white/10 dark:bg-white/10"
                 onSubmit={(event) => {
                   event.preventDefault();
                   const picked = active >= 0 ? suggestions[active] : undefined;
@@ -615,14 +615,14 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
 
               {suggestions.length > 0 && (
                 <ul
-                  className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-2xl border border-white/60 bg-white/80 p-1 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/80"
+                  className="absolute inset-x-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-2xl border border-border bg-popover p-1 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/85"
                   role="listbox"
                 >
                   {suggestions.map((item, i) => (
                     <li key={item.id} role="option" aria-selected={i === active}>
                       <button
                         className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors ${
-                          i === active ? "bg-muted" : "hover:bg-muted/70"
+                          i === active ? "bg-muted" : "hover:bg-muted"
                         }`}
                         onClick={() => {
                           setQuery("");
@@ -663,7 +663,7 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
                 Projects
               </p>
               {projectBookmarks.length === 0 ? (
-                <div className="mt-3 w-full rounded-2xl border border-white/60 bg-white/45 p-6 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+                <div className="mt-3 w-full rounded-2xl border border-border bg-background p-6 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
                   <p className="text-xs font-medium">No project links yet</p>
                   <p className="mx-auto mt-1 max-w-xs text-[11px] leading-5 text-muted-foreground">
                     Add web links to your projects in admin. They show up here.
@@ -681,11 +681,11 @@ export function BrowserApp({ url, data, mobile, onNavigate, onClose }: BrowserAp
 
       {/* Mobile minimal bottom toolbar */}
       <div
-        className={`${mobile ? "flex" : "md:hidden"} shrink-0 border-t border-white/50 bg-white/65 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/60`}
+        className={`${mobile ? "flex" : "md:hidden"} shrink-0 border-t border-border bg-background pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/70`}
       >
         {searchOpen && (
           <div className="px-3 pt-2">
-            {addressForm("py-2 bg-white/50 dark:bg-white/10")}
+            {addressForm("py-2 bg-background dark:bg-white/10")}
           </div>
         )}
         <div className="flex items-center justify-around px-2 py-1.5">
